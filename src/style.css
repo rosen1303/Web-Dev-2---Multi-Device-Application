@@ -1,0 +1,472 @@
+/* Conversion history actions and delete buttons */
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.delete {
+  background: #482638;
+  color: #ffb4b4;
+  min-height: 34px;
+  width: 34px;
+  font-size: 22px;
+}
+
+.delete:hover {
+  background: #783747;
+}
+
+/* Default website colours, font and dark theme */
+:root {
+  font-family: system-ui, sans-serif;
+  color: #edf4ff;
+  background: #0b1426;
+  font-synthesis: none;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 280px;
+}
+
+/* Website header and introduction */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px max(5vw, 20px);
+  border-bottom: 1px solid #263956;
+  background: #101d32;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 750;
+}
+.logo {
+  color: #72b5ff;
+  margin-right: 8px;
+}
+.tag,
+small,
+.note,
+footer,
+.intro p,
+.empty {
+  color: #a7bad4;
+}
+main {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 50px 24px;
+}
+.intro {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.eyebrow {
+  letter-spacing: 2px;
+  font-size: 12px;
+  color: #80baff !important;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 10px 0;
+}
+h2 {
+  font-size: 21px;
+  margin: 0 0 24px;
+}
+
+/* Three-column desktop layout with a wider calculator panel for bigger screens */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+.panel {
+  background: #15243b;
+  border: 1px solid #293d59;
+  border-radius: 18px;
+  padding: 28px;
+}
+
+/* Styling for the calculator inputs, dropdown menus and buttons */
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c5d5eb;
+  font-size: 14px;
+}
+input,
+select,
+button {
+  font: inherit;
+  border-radius: 9px;
+  min-height: 48px;
+}
+input,
+select {
+  width: 100%;
+  background: #0e1b30;
+  color: #fff;
+  border: 1px solid #425a79;
+  padding: 12px;
+}
+input {
+  font-size: 24px;
+}
+.currencies {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: end;
+  gap: 12px;
+  margin: 22px 0;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary {
+  width: 100%;
+  background: #70b5ff;
+  color: #091b32;
+  padding: 12px;
+}
+.swap,
+.secondary {
+  background: #263f60;
+  color: #a9d2ff;
+  padding: 8px 12px;
+}
+
+/* Conversion result and error message styling */
+.result {
+  margin-top: 24px;
+  padding: 20px;
+  background: #0e1b30;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.result strong {
+  display: block;
+  font-size: clamp(26px, 4vw, 38px);
+  color: #9bd0ff;
+  margin: 8px 0;
+}
+.result p {
+  margin: 8px 0;
+}
+.error {
+  color: #ffb4b4;
+}
+
+/* Recent conversion history layout */
+.sectionhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.sectionhead h2 {
+  margin: 0;
+}
+.empty {
+  padding: 30px 0;
+  line-height: 1.6;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #30425c;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+li small {
+  display: block;
+  margin-top: 5px;
+}
+.note {
+  font-size: 12px;
+  line-height: 1.5;
+}
+footer {
+  text-align: center;
+  font-size: 13px;
+  padding: 24px;
+}
+
+/* Improves accessibility by highlighting keyboard-selected elements */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #9bd0ff;
+  outline-offset: 3px;
+}
+
+/* Adjusts spacing and layout for smaller mobile screens */
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 30px 16px;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .tag {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .currencies {
+    grid-template-columns: 1fr;
+  }
+  .swap {
+    width: 100%;
+  }
+}
+
+/* Currency information panels and country flags */
+.currency-info {
+  text-align: center;
+  line-height: 1.7;
+}
+
+.flag {
+  width: 90px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 5px;
+  margin: 10px auto 20px;
+  display: block;
+}
+
+.currency-info h2 {
+  margin-bottom: 5px;
+}
+
+.currency-code {
+  color: #80baff;
+  font-weight: bold;
+}
+
+.currency-info h3 {
+  font-size: 14px;
+  color: #80baff;
+  margin-bottom: 5px;
+}
+
+.currency-info hr {
+  border: none;
+  border-top: 1px solid #293d59;
+  margin: 24px 0;
+}
+
+/* Changes the main layout to a single column on smaller screens-phones and small tablets */
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Quick currency selection buttons and responsive grid */
+.popular-pairs {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #293d59;
+}
+
+.popular-pairs h3 {
+  font-size: 13px;
+  color: #a7bad4;
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+
+.pair-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pair-buttons button {
+  font-size: 12px;
+  min-height: 36px;
+  padding: 8px;
+  background: #1c304b;
+  border: 1px solid #425a79;
+  color: #a9d2ff;
+}
+
+.pair-buttons button:hover {
+  background: #70b5ff;
+  color: #091b32;
+}
+
+@media (max-width: 400px) {
+  .pair-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.pair-buttons button:hover {
+  background: #70b5ff;
+  color: #091b32;
+}
+
+/* Theme toggle button dark or white */
+
+.theme-toggle {
+  background: #263f60;
+  color: #a9d2ff;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+.theme-toggle:hover {
+  background: #70b5ff;
+  color: #091b32;
+}
+
+/* Light mode */
+
+:root[data-theme="light"] {
+  background: #edf3fa;
+  color: #15243b;
+  color-scheme: light;
+}
+
+[data-theme="light"] header {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .panel {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] select {
+  background: #f1f5f9;
+  color: #15243b;
+  border-color: #a5b5ca;
+}
+
+[data-theme="light"] .result {
+  background: #e8f0fa;
+}
+
+[data-theme="light"] .result strong,
+[data-theme="light"] .currency-code,
+[data-theme="light"] .currency-info h3,
+[data-theme="light"] .logo {
+  color: #175ca6;
+}
+
+[data-theme="light"] .eyebrow {
+  color: #175ca6 !important;
+}
+
+[data-theme="light"] label,
+[data-theme="light"] small,
+[data-theme="light"] .note,
+[data-theme="light"] footer,
+[data-theme="light"] .intro p,
+[data-theme="light"] .empty,
+[data-theme="light"] .popular-pairs h3 {
+  color: #52657d;
+}
+
+[data-theme="light"] .swap,
+[data-theme="light"] .secondary,
+[data-theme="light"] .theme-toggle,
+[data-theme="light"] .pair-buttons button {
+  background: #dce7f5;
+  color: #175ca6;
+  border-color: #b9cce3;
+}
+
+[data-theme="light"] .primary {
+  background: #70b5ff;
+  color: #091b32;
+}
+
+[data-theme="light"] .currency-info hr,
+[data-theme="light"] .popular-pairs,
+[data-theme="light"] li {
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .delete {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+[data-theme="light"] .error {
+  color: #b91c1c;
+}
+
+[data-theme="light"] button:focus-visible,
+[data-theme="light"] input:focus-visible,
+[data-theme="light"] select:focus-visible {
+  outline-color: #175ca6;
+}
+
+
+:root,
+header,
+.panel,
+input,
+select,
+button,
+.result {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Disables transitions for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  header,
+  .panel,
+  input,
+  select,
+  button,
+  .result {
+    transition: none;
+  }
+}
+
+/* Mobile and tablet layout improvements */
+
+/* Places the calculator first so users can access it without scrolling past the currency information */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .converter-panel {
+    grid-row: 1;
+  }
+}
