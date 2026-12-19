@@ -69,14 +69,6 @@ Open the following address that is printed in your terminal
 - vite.config.js - Vite configuration and development proxy.
 - package.json - Project dependencies and commands.
 
-## External Resources
-
-- React: https://react.dev/
-- Express: https://expressjs.com/
-- Vite: https://vite.dev/
-- Frankfurter API: https://frankfurter.dev/
-- FlagCDN: https://flagcdn.com/
-- MDN Web Docs: https://developer.mozilla.org/
 
 ## The Application Limitations
 
