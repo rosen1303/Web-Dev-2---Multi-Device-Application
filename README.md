@@ -57,6 +57,35 @@ npm run dev
 
 Open the following address that is printed in your terminal
 
+## Windows PowerShell Troubleshooting
+
+If you are using Windows PowerShell and receive an error stating that running scripts is disabled on this system, use `npm.cmd` instead of `npm`.
+
+To install the dependencies:
+
+```powershell
+npm.cmd install
+```
+
+In the first terminal, start the backend:
+
+```powershell
+npm.cmd run server
+```
+
+In the second terminal, start the frontend:
+
+```powershell
+npm.cmd run dev
+```
+
+Keep both terminals running and open the printer address in your browser 
+
+Alternatively, you can use Command Prompt instead of PowerShell with the original npm commands.
+
+No changes to Windows security settings are needed.
+
+
 
 ## Project Structure
 
